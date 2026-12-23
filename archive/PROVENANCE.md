@@ -23,7 +23,7 @@ Left out: Andorra, Armenia, Azerbaijan, Belarus, Kosovo (potential candidate), M
 
 Marriage metadata (https://ec.europa.eu/eurostat/cache/metadata/en/demo_nup_esms.htm, 16 March 2026): "The indicator is calculated as weighted average of the ages, where weights are the age specific first marriage rates (rate-based mean age), separately for men and women."
 
-Fertility metadata (https://ec.europa.eu/eurostat/cache/metadata/en/demo_fer_esms.htm): age at first birth is "calculated as weighted average of the ages, where weights are the age specific fertility rates (rate-based mean age)". Both use age at last birthday, so the two are comparable.
+Fertility metadata (https://ec.europa.eu/eurostat/cache/metadata/en/demo_fer_esms.htm): age at first birth is "calculated as weighted average of the ages, where weights are the age specific fertility rates (rate-based mean age)". Both use age at last birthday, so the method is the same. The age range is not: first marriages run past 70. Limited to first marriages before 50, the 2024 mean for women is 32.7 in Sweden (35.4 at all ages by the same calculation; published 35.2) and 33.8 in Spain (35.3; published 35.2). DataHub calculation from demo_nsinagec and demo_pjan, retrieved 23 December 2026.
 
 Germany is Eurostat's DE_TOT (East and West throughout), which equals DE from 1991. France is FR (with overseas departments, from 1998); FX is metropolitan France.
 
