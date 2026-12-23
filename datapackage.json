@@ -1,0 +1,557 @@
+{
+  "name": "europe-age-at-first-marriage",
+  "title": "Age at First Marriage by Country in Europe",
+  "description": "In Sweden the average first-time mother is 30 and the average first-time bride is 35. In Türkiye the bride is the younger of the two, 26 against 27. Average age at first marriage for women and men, and at first birth for women, in 38 European countries since 1990.",
+  "keywords": [
+    "average age at first marriage by country",
+    "average age of marriage in europe",
+    "mean age at first marriage",
+    "age at first marriage women and men",
+    "average age to get married",
+    "age at first birth vs age at first marriage",
+    "average marriage age spain",
+    "average marriage age sweden",
+    "eurostat age at first marriage"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Eurostat data: reuse allowed if the source is credited. Eurostat applies CC BY 4.0 to its editorial content.",
+      "path": "https://ec.europa.eu/eurostat/help/copyright-notice"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Eurostat, Marriage indicators (demo_nind), mean age at first marriage",
+      "path": "https://ec.europa.eu/eurostat/databrowser/view/demo_nind/default/table"
+    },
+    {
+      "title": "Eurostat, Fertility indicators (demo_find), mean age of women at birth of first child",
+      "path": "https://ec.europa.eu/eurostat/databrowser/view/demo_find/default/table"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "annual",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 450,
+    "gate": {
+      "resources": {
+        "age-at-first-marriage": {
+          "key": [
+            "country",
+            "year"
+          ],
+          "dateField": "year",
+          "maxKeyLoss": 0.02,
+          "minRows": 930
+        },
+        "metropolitan-france": {
+          "key": [
+            "country",
+            "year"
+          ],
+          "dateField": "year",
+          "maxKeyLoss": 0,
+          "minRows": 22
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "name": "age-at-first-marriage",
+      "path": "data/age-at-first-marriage.csv",
+      "title": "Average age at first marriage and at first birth, by country and year",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "country",
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "country_code",
+            "type": "string",
+            "description": "Eurostat's country code. Greece is EL, not GR."
+          },
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country name. Germany covers East and West throughout. France includes its overseas departments."
+          },
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year in which the marriages and births took place."
+          },
+          {
+            "name": "women_age_first_marriage",
+            "type": "number",
+            "description": "Average age of women marrying for the first time, in years. Calculated by Eurostat from first marriage rates at each age."
+          },
+          {
+            "name": "men_age_first_marriage",
+            "type": "number",
+            "description": "Average age of men marrying for the first time, in years. Calculated by Eurostat in the same way."
+          },
+          {
+            "name": "women_age_first_birth",
+            "type": "number",
+            "description": "Average age of women having their first child, in years. Calculated by Eurostat from birth rates at each age. Blank where Eurostat has no figure."
+          },
+          {
+            "name": "marriage_minus_birth",
+            "type": "number",
+            "description": "Women's average age at first marriage minus women's average age at first birth, in years. Positive: first-time mothers are younger on average than first-time brides. Negative: they are older. Calculated by DataHub."
+          },
+          {
+            "name": "marriage_note",
+            "type": "string",
+            "description": "Eurostat's marks on the marriage figures: break in series, estimated, provisional. A break marked in a year with no figure is shown on the next year that has one."
+          },
+          {
+            "name": "birth_note",
+            "type": "string",
+            "description": "Eurostat's marks on the age at first birth, shown in the same way."
+          }
+        ]
+      }
+    },
+    {
+      "name": "metropolitan-france",
+      "path": "data/metropolitan-france.csv",
+      "title": "The same for metropolitan France, 1990 to 2011",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "country",
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "country_code",
+            "type": "string",
+            "description": "Eurostat's code for metropolitan France, FX."
+          },
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Metropolitan France: France without its overseas departments."
+          },
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year in which the marriages and births took place."
+          },
+          {
+            "name": "women_age_first_marriage",
+            "type": "number",
+            "description": "Average age of women marrying for the first time, in years. Calculated by Eurostat from first marriage rates at each age."
+          },
+          {
+            "name": "men_age_first_marriage",
+            "type": "number",
+            "description": "Average age of men marrying for the first time, in years. Calculated by Eurostat in the same way."
+          },
+          {
+            "name": "women_age_first_birth",
+            "type": "number",
+            "description": "Average age of women having their first child, in years. Calculated by Eurostat from birth rates at each age. Blank where Eurostat has no figure."
+          },
+          {
+            "name": "marriage_minus_birth",
+            "type": "number",
+            "description": "Women's average age at first marriage minus women's average age at first birth, in years. Positive: first-time mothers are younger on average than first-time brides. Negative: they are older. Calculated by DataHub."
+          },
+          {
+            "name": "marriage_note",
+            "type": "string",
+            "description": "Eurostat's marks on the marriage figures: break in series, estimated, provisional. A break marked in a year with no figure is shown on the next year that has one."
+          },
+          {
+            "name": "birth_note",
+            "type": "string",
+            "description": "Eurostat's marks on the age at first birth, shown in the same way."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "first-child-first-marriage",
+      "title": "In France and Sweden, first-time mothers are on average five years younger than first-time brides",
+      "description": "Women's average age when they have their first child and when they first marry, in 2024 or the year shown. These are two different groups: not every mother marries, and not every bride has children.",
+      "resources": [
+        "age-at-first-marriage"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 620,
+        "transform": [
+          {
+            "filter": "isValid(datum.marriage_minus_birth) && datum.marriage_minus_birth !== ''"
+          },
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "filter": "datum.yr >= 2020"
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "max",
+                "field": "yr",
+                "as": "own_latest"
+              }
+            ],
+            "groupby": [
+              "country"
+            ]
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "max",
+                "field": "yr",
+                "as": "latest"
+              }
+            ]
+          },
+          {
+            "filter": "datum.yr == datum.own_latest"
+          },
+          {
+            "calculate": "toNumber(datum.women_age_first_marriage)",
+            "as": "marriage"
+          },
+          {
+            "calculate": "toNumber(datum.women_age_first_birth)",
+            "as": "birth"
+          },
+          {
+            "calculate": "toNumber(datum.marriage_minus_birth)",
+            "as": "gap"
+          },
+          {
+            "calculate": "datum.yr == datum.latest ? datum.country : datum.country + ' (' + datum.yr + ')'",
+            "as": "label"
+          }
+        ],
+        "encoding": {
+          "y": {
+            "field": "label",
+            "type": "nominal",
+            "sort": {
+              "field": "gap",
+              "op": "max",
+              "order": "descending"
+            },
+            "axis": {
+              "title": null,
+              "ticks": false,
+              "domain": false,
+              "labelPadding": 8,
+              "labelLimit": 200
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "rule",
+              "color": "#d1d5db",
+              "strokeWidth": 3
+            },
+            "encoding": {
+              "x": {
+                "field": "birth",
+                "type": "quantitative",
+                "scale": {
+                  "domain": [
+                    25,
+                    36
+                  ],
+                  "nice": false,
+                  "zero": false
+                }
+              },
+              "x2": {
+                "field": "marriage"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "fold": [
+                  "birth",
+                  "marriage"
+                ],
+                "as": [
+                  "key",
+                  "age"
+                ]
+              },
+              {
+                "calculate": "datum.key == 'birth' ? 'First child' : 'First marriage'",
+                "as": "event"
+              }
+            ],
+            "mark": {
+              "type": "circle",
+              "size": 90,
+              "opacity": 1
+            },
+            "encoding": {
+              "x": {
+                "field": "age",
+                "type": "quantitative",
+                "scale": {
+                  "domain": [
+                    25,
+                    36
+                  ],
+                  "nice": false,
+                  "zero": false
+                },
+                "axis": {
+                  "title": "Women's average age (years)",
+                  "format": "d",
+                  "tickMinStep": 1,
+                  "orient": "bottom"
+                }
+              },
+              "color": {
+                "field": "event",
+                "type": "nominal",
+                "title": null,
+                "scale": {
+                  "domain": [
+                    "First child",
+                    "First marriage"
+                  ],
+                  "range": [
+                    "#8b929d",
+                    "#111827"
+                  ]
+                },
+                "legend": {
+                  "orient": "top"
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "country",
+                  "type": "nominal",
+                  "title": "Country"
+                },
+                {
+                  "field": "yr",
+                  "type": "quantitative",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "birth",
+                  "type": "quantitative",
+                  "title": "First child, average age",
+                  "format": ".1f"
+                },
+                {
+                  "field": "marriage",
+                  "type": "quantitative",
+                  "title": "First marriage, average age",
+                  "format": ".1f"
+                },
+                {
+                  "field": "gap",
+                  "type": "quantitative",
+                  "title": "Difference (years)",
+                  "format": "+.1f"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "since-1990",
+      "title": "Women in Spain now first marry at 35 on average, up from 26 in 1990 and level with Sweden",
+      "description": "Average age of women at their first marriage. Figures for Türkiye start in 2003 and for Poland in 1993.",
+      "resources": [
+        "age-at-first-marriage"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 360,
+        "padding": {
+          "left": 5,
+          "top": 10,
+          "right": 10,
+          "bottom": 5
+        },
+        "transform": [
+          {
+            "filter": {
+              "field": "country",
+              "oneOf": [
+                "Sweden",
+                "Spain",
+                "Italy",
+                "Poland",
+                "Türkiye"
+              ]
+            }
+          },
+          {
+            "filter": "isValid(datum.women_age_first_marriage) && datum.women_age_first_marriage !== ''"
+          },
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "calculate": "toNumber(datum.women_age_first_marriage)",
+            "as": "age"
+          }
+        ],
+        "layer": [
+          {
+            "mark": {
+              "type": "line"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "scale": {
+                  "nice": false,
+                  "domainMin": 1990,
+                  "padding": 0
+                },
+                "axis": {
+                  "title": "Year",
+                  "format": "d",
+                  "tickCount": 7,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "age",
+                "type": "quantitative",
+                "scale": {
+                  "domain": [
+                    22,
+                    36
+                  ],
+                  "nice": false
+                },
+                "axis": {
+                  "title": "Women's average age at first marriage (years)",
+                  "format": "d",
+                  "tickCount": 7
+                }
+              },
+              "detail": {
+                "field": "country",
+                "type": "nominal"
+              },
+              "strokeWidth": {
+                "condition": {
+                  "test": "datum.country == 'Spain'",
+                  "value": 3
+                },
+                "value": 1.8
+              },
+              "color": {
+                "condition": {
+                  "test": "datum.country == 'Spain'",
+                  "value": "#111827"
+                },
+                "value": "#8b929d"
+              },
+              "tooltip": [
+                {
+                  "field": "country",
+                  "type": "nominal",
+                  "title": "Country"
+                },
+                {
+                  "field": "yr",
+                  "type": "quantitative",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "age",
+                  "type": "quantitative",
+                  "title": "Average age at first marriage, women",
+                  "format": ".1f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "joinaggregate": [
+                  {
+                    "op": "max",
+                    "field": "yr",
+                    "as": "last"
+                  }
+                ],
+                "groupby": [
+                  "country"
+                ]
+              },
+              {
+                "filter": "datum.yr == datum.last"
+              },
+              {
+                "calculate": "datum.country == 'Sweden' ? datum.age + 0.35 : datum.country == 'Spain' ? datum.age - 0.2 : datum.age",
+                "as": "spot"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 6,
+              "fontSize": 13
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative"
+              },
+              "y": {
+                "field": "spot",
+                "type": "quantitative"
+              },
+              "text": {
+                "field": "country"
+              },
+              "color": {
+                "condition": {
+                  "test": "datum.country == 'Spain'",
+                  "value": "#111827"
+                },
+                "value": "#6b7280"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
